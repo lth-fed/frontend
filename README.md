@@ -1,6 +1,7 @@
 # FED Frontend
 
-> This is currently being rebuilt in Native by [Simon](https://docs.teknologappen.se/people/). Please continue adding features here, he'll port them as they come in.
+> This is currently being rebuilt in Native by [Simon](https://docs.teknologappen.se/people/).
+> Please continue adding features here, he'll port them as they come in.
 
 Teknologappen (`se.teknologappen.tappen`) — a SvelteKit app shipped as a website and, via
 [Capacitor](https://capacitorjs.com), as native iOS and Android apps.

@@ -162,7 +162,7 @@
 					</h3>
 					<p class="text-sm leading-relaxed text-guild-on-surface/70">
 						{m.about_contact_description()}
-						<a class="font-medium text-guild-accent" href="ledning@teknologappen.se"
+						<a class="font-medium text-guild-accent" href="mailto:ledning@teknologappen.se"
 							>ledning@teknologappen.se</a
 						>.
 					</p>
