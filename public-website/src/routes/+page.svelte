@@ -120,7 +120,8 @@
 				<article class="legal-card compact-card">
 					<h3>{m.contact_title()}</h3>
 					<p>{m.contact_description()}</p>
-					<a class="detail-value" href="mailto:info@esek.se">info@esek.se</a>
+					<a class="detail-value" href="mailto:ledning@teknologappen.se"
+						>ledning@teknologappen.se</a>
 				</article>
 
 				<article class="legal-card vat-card">
