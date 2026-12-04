@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/lth-fed/frontend/compare/v1.2.0...v1.2.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* fix string for privacy statement only being available in Swedish ([f98a520](https://github.com/lth-fed/frontend/commit/f98a520faea55d8507acca6286b42058ea8fa667))
+
 ## [1.2.0](https://github.com/lth-fed/frontend/compare/v1.1.0...v1.2.0) (2026-11-29)
 
 
