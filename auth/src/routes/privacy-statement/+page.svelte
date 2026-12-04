@@ -3,7 +3,7 @@
 </script>
 
 {#if i18n.getLang() !== 'sv'}
-	<p>This page is only available in English at the moment. Sorry!</p>
+	<p>This page is only available in Swedish at the moment. Sorry!</p>
 {/if}
 
 <h1>
