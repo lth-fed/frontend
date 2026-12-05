@@ -13,8 +13,7 @@ at runtime. The rules below are derived from it and from what the app expects
 
 Usage:
     python3 scripts/validate-song-books.py [BOOK.json ...]
-    or
-    pnpm song-book:check
+    pnpm song-books:check
 
 With no arguments, every *.json in static/song-books is validated except
 index.json (the catalog) and reference.json (the example).
@@ -82,13 +81,13 @@ def validate_song(song: object) -> tuple[list[str], list[str]]:
             )
 
     for field in ("author", "melody"):
-        if (
-            field in song
-            and isinstance(song[field], str)
-            and "mel:" in song[field].lower()
-        ):
-            # Some songbooks add prefix mel: to the melody, this is automatically added by the app so it looks bad if this is also included.
-            warnings.append(f"{field} contains mel:, might be an error?")
+        if field in song and isinstance(song[field], str):
+            item = song[field].lower()
+            if "mel:" in item:
+                # Some songbooks add prefix mel: to the melody, this is automatically added by the app so it looks bad if this is also included.
+                warnings.append(f"{field} contains mel:, might be an error?")
+            if "text:" in item:
+                warnings.append(f"{field} contains text:, might be an error?")
 
     if isinstance(song.get("title"), str) and not song["title"].strip():
         errors.append("'title' is empty")

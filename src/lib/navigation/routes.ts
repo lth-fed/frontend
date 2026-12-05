@@ -17,6 +17,9 @@ class Routes {
 	/** Main tabs — reached via replaceNavigation, all at navDepth 0 */
 	static Home: Pathname = '/home/';
 	static Links: Pathname = '/links/';
+	static SongBook: Pathname = '/songbook/';
+	static SongBookGuild = (guild: string): Pathname => `/songbook/${guild}/`;
+	static SongBookSong = (guild: string, index: number): Pathname => `/songbook/${guild}/${index}/`;
 	static Profile: Pathname = '/profile/';
 	static Settings: Pathname = '/settings/';
 	static Notifications: Pathname = '/notifications/';

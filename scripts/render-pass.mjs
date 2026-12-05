@@ -102,10 +102,73 @@ async function runEngine(engineName) {
 		await page.waitForURL(/localhost:5173\/home\//, { timeout: 20000 });
 		await shoot(page, dir, findings, '03-home');
 
+		// Song books are selected by guild, then browsed by category and page number.
+		await page.getByRole('button', { name: 'Song Book' }).click();
+		await page.waitForURL(/localhost:5173\/songbook\//);
+		const eSongBookButton = page.locator('[data-songbook-guild="e"]');
+		await eSongBookButton.waitFor({ state: 'visible' });
+		await shoot(page, dir, findings, '04-songbook-guilds');
+
+		await eSongBookButton.click();
+		await page.waitForURL(/localhost:5173\/songbook\/e\//);
+		const songCategories = page.locator('[data-songbook-category]');
+		await songCategories.first().waitFor({ state: 'visible' });
+		const categoryCount = await songCategories.count();
+		if (categoryCount === 0) throw new Error('songbook categories are empty');
+		const songSearch = page.locator('[data-songbook-search]');
+		await songSearch.fill('Mellanskål');
+		await page.waitForFunction(() =>
+			document.querySelector('[data-songbook-category]')?.textContent?.includes('Mellanskål')
+		);
+		const matchedCategories = await songCategories.count();
+		if (matchedCategories !== 1) throw new Error(`search showed ${matchedCategories} categories`);
+		const matchedSong = songCategories.first().getByRole('button', { name: 'Mellanskål' });
+		await matchedSong.waitFor({ state: 'visible' });
+		if (
+			(await songCategories.first().locator('details').getAttribute('open').then(Boolean)) === false
+		) {
+			throw new Error('category with a matching song was not expanded');
+		}
+		if ((await songCategories.first().getByRole('list').locator('li').count()) !== 1) {
+			throw new Error('search did not filter songs within the matching category');
+		}
+		await songSearch.fill('no-such-song-query');
+		await page.getByRole('status').waitFor({ state: 'visible' });
+		if (await songCategories.count()) throw new Error('empty search still showed categories');
+		if (!(await page.getByRole('status').innerText()).trim()) {
+			throw new Error('empty search did not show its no-results message');
+		}
+		await songSearch.fill('');
+		const firstCategoryLabel = await songCategories.first().locator('summary').innerText();
+		if (!/(?:page|s\.)\s+\d/u.test(firstCategoryLabel)) {
+			throw new Error(`category is missing its page range: ${firstCategoryLabel}`);
+		}
+		await shoot(page, dir, findings, '04a-songbook-categories');
+
+		const firstCategory = songCategories.first();
+		await firstCategory.locator('summary').click();
+		const songsInCategory = firstCategory.getByRole('list');
+		await songsInCategory.locator('li button').first().waitFor({ state: 'visible' });
+		const firstSong = songsInCategory.locator('li button').first();
+		const firstSongPage = await firstSong.locator('span').last().innerText();
+		if (!/(?:page|s\.)\s+\d/u.test(firstSongPage)) {
+			throw new Error(`song is missing its page number: ${firstSongPage}`);
+		}
+		const firstSongTitle = await firstSong.getAttribute('aria-label');
+		if (!firstSongTitle) throw new Error('first song is missing its title');
+		await firstSong.click();
+		await page.waitForURL(/localhost:5173\/songbook\/e\/\d+\//);
+		const songDetail = page.locator('article');
+		await songDetail.getByRole('heading', { name: firstSongTitle, level: 1 }).waitFor();
+		if (!(await songDetail.locator('p').last().innerText()).trim()) {
+			throw new Error('song detail is missing its lyrics');
+		}
+		await shoot(page, dir, findings, '04b-song-detail');
+
 		// 3. Tabs
 		for (const [name, path] of [
-			['04-links', '/links/'],
-			['05-profile', '/profile/'],
+			['05-links', '/links/'],
+			['06-profile', '/profile/'],
 			['06-settings', '/settings/'],
 			['06b-about', '/settings/about/']
 		]) {
