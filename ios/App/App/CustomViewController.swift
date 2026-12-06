@@ -24,6 +24,7 @@ class CustomViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(ToolBarPlugin())
         bridge?.registerPluginInstance(NavigationBarPlugin())
         bridge?.registerPluginInstance(NativeButtonPlugin())
+        bridge?.registerPluginInstance(SearchBarPlugin())
     }
 
     /*

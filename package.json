@@ -11,6 +11,7 @@
 		"render-pass": "node scripts/render-pass.mjs",
 		"dev:swish-pay": "node scripts/dev-swish-pay.mjs",
 		"build": "node --test scripts/qr-decoder.test.mjs && vite build",
+		"song-books:check": "python3 scripts/validate-song-books.py",
 		"preview": "vite preview",
 		"prepare": "husky && (svelte-kit sync || echo '')",
 		"paraglide:compile": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --strategy cookie localStorage globalVariable baseLocale --silent",

@@ -3,7 +3,7 @@
 	import NavBar from '$lib/components/NavBar.svelte';
 	import BottomActionButton from '$lib/components/BottomActionButton.svelte';
 	import PurchasePill from '$lib/components/PurchasePill.svelte';
-	import { Home, Globe, IdCard, Settings } from '@lucide/svelte';
+	import { Home, Globe, IdCard, Music2, Settings } from '@lucide/svelte';
 	import { afterNavigate, beforeNavigate, preloadData } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
@@ -30,11 +30,12 @@
 
 	onMount(async () => (isIos26Native = await isIos26Plus()));
 
-	type NavId = 'home' | 'links' | 'profile' | 'settings';
+	type NavId = 'home' | 'links' | 'songbook' | 'profile' | 'settings';
 
 	const navItems = $derived([
 		{ id: 'home' as NavId, icon: Home, systemIcon: 'house', label: m.nav_home() },
 		{ id: 'links' as NavId, icon: Globe, systemIcon: 'globe', label: m.nav_links() },
+		{ id: 'songbook' as NavId, icon: Music2, systemIcon: 'music.note', label: m.nav_songbook() },
 		{
 			id: 'profile' as NavId,
 			icon: IdCard,
@@ -47,6 +48,7 @@
 	const navRoutes = {
 		home: Routes.Home,
 		links: Routes.Links,
+		songbook: Routes.SongBook,
 		profile: Routes.Profile,
 		settings: Routes.Settings
 	} satisfies Record<NavId, Pathname | null>;

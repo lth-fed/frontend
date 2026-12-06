@@ -32,6 +32,13 @@
 
 	"nav_home": "Home",
 	"nav_links": "Other Places",
+	"nav_songbook": "Song Book",
+	"songbook_melody": "Melody",
+	"songbook_author": "Author",
+	"songbook_page_range": "page {pages}",
+	"songbook_search_placeholder": "Search songs",
+	"songbook_clear_search": "Clear search",
+	"songbook_no_search_results": "No songs match your search.",
 	"nav_profile": "Profile",
 	"nav_settings": "Settings",
 
