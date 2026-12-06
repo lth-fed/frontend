@@ -99,9 +99,7 @@
 							{#if entry.song.page}
 								<span class="text-gray-600">
 									{m.songbook_page_range({
-										pages: formatPageRange(
-											[entry.song.page, entry.song.page]
-										)
+										pages: formatPageRange([entry.song.page, entry.song.page])
 									})}
 								</span>
 							{/if}
