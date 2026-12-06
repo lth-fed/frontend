@@ -1,11 +1,12 @@
 # public-website
 
-Static SvelteKit site (adapter-static, `ssr = false`, `prerender = true`, `trailingSlash = 'always'`).
+Static SvelteKit site (adapter-static, `ssr = false`, `prerender = true`,
+`trailingSlash = 'always'`).
 
 ## Conventions
 
-- Styling lives in `src/routes/layout.css` (plain CSS, Tailwind v4 imported at top). New pages append
-  their styles there; keep the existing design tokens (`#173f31` green, `#c85532` accent,
+- Styling lives in `src/routes/layout.css` (plain CSS, Tailwind v4 imported at top). New pages
+  append their styles there; keep the existing design tokens (`#173f31` green, `#c85532` accent,
   `#f5f1e8`/`#fffdf8` backgrounds, `.button`, `.eyebrow`, `.section`, `.section-inner`).
 - i18n via paraglide: add keys to `messages/sv.json` + `messages/en.json`, then run
   `./node_modules/.bin/paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide`.
@@ -37,7 +38,7 @@ Static SvelteKit site (adapter-static, `ssr = false`, `prerender = true`, `trail
   app's static dir), so files placed in `public-website/static/` are silently NOT copied to the
   build. Always put public-website assets in `frontend/static/`.
 - With `trailingSlash = 'always'` + adapter-static, `/organisationer` 307-redirects to
-  `/organisationer/`. The prerendered `build/organisationer/index.html` is the SPA shell (ssr=false),
-  so the page renders client-side; verify content in the built JS chunks, not the HTML.
-- eslint rule `svelte/no-navigation-without-resolve` fires on `<a href>` to static assets too —
-  use `resolve()` for internal routes and an eslint-disable comment for asset links.
+  `/organisationer/`. The prerendered `build/organisationer/index.html` is the SPA shell
+  (ssr=false), so the page renders client-side; verify content in the built JS chunks, not the HTML.
+- eslint rule `svelte/no-navigation-without-resolve` fires on `<a href>` to static assets too — use
+  `resolve()` for internal routes and an eslint-disable comment for asset links.

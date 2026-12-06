@@ -27,6 +27,6 @@
 		</p>
 	{/if}
 	<p class="mt-5 leading-relaxed whitespace-pre-line text-gray-900">
-		<MarkdownContent markdown={data.song.content}/>
+		<MarkdownContent markdown={data.song.content} />
 	</p>
 </article>
