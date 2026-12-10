@@ -1,4 +1,5 @@
 import createClient, { type Client, type ClientOptions } from 'openapi-fetch';
+import { CapacitorHttp, type HttpOptions, type HttpResponse } from '@capacitor/core';
 import { authenticatedFetch } from 'auth-lib';
 import { noteServerTime } from './serverClock';
 
@@ -11,11 +12,28 @@ import type { paths as ApiPaths } from './generated/api';
  */
 const dev = import.meta.env.DEV;
 const AUTH_BASE = dev ? 'http://localhost:8001/api/v0' : 'https://api.auth.teknologappen.se/api/v0';
-const API_BASE = dev ? 'http://localhost:8000/v0' : 'https://api.teknologappen.se/v0';
+export const API_ORIGIN = dev ? 'http://localhost:8000' : 'https://api.teknologappen.se';
+const API_BASE = `${API_ORIGIN}/v0`;
 
 type AllowedMethod = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
+type SendOptions = HttpOptions & { method: AllowedMethod };
+type Send = (options: SendOptions) => Promise<HttpResponse>;
 
 async function fetchViaCapacitor(input: Request): Promise<Response> {
+	return fetchVia(input, (options) => authenticatedFetch(options, () => {}));
+}
+
+/**
+ * Same CapacitorHttp transport without the bearer gate, for public
+ * endpoints. `authenticatedFetch` refuses to send without a fresh
+ * access token, but `/healthcheck` is served unauthenticated, and the
+ * version probe has to work before login.
+ */
+export async function publicFetch(input: Request): Promise<Response> {
+	return fetchVia(input, (options) => CapacitorHttp.request(options));
+}
+
+async function fetchVia(input: Request, send: Send): Promise<Response> {
 	input.headers.set('x-tappen-app-version', __GIT_REVISION__);
 	const headers: Record<string, string> = {};
 	input.headers.forEach((v, k) => {
@@ -35,10 +53,7 @@ async function fetchViaCapacitor(input: Request): Promise<Response> {
 		if (text) data = text;
 	}
 
-	const res = await authenticatedFetch(
-		{ url: input.url, method, headers, data, responseType },
-		() => {}
-	);
+	const res = await send({ url: input.url, method, headers, data, responseType });
 
 	const contentType = res.headers['Content-Type'] ?? res.headers['content-type'] ?? '';
 	return new Response(toResponseBody(res.data, contentType, res.status, responseType), {

@@ -84,7 +84,7 @@ export {
 } from './validation';
 export type { ValidationActivity, ValidationResult, TicketQrPayload } from './validation';
 
-export { healthcheck } from './healthcheck';
+export { healthcheck, nextApiIsLive } from './healthcheck';
 
 export type { paths as AuthPaths, components as AuthComponents } from './generated/auth';
 export type { paths as ApiPaths, components as ApiComponents } from './generated/api';
