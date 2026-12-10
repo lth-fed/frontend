@@ -81,6 +81,7 @@
 	"home_no_tickets_title": "Your tickets will appear here",
 	"home_browse_activities_cta": "Browse activities below",
 	"offline_banner": "You're offline. Saved tickets remain available; features that need internet are unavailable.",
+	"app_update_required": "This version of Teknologappen is no longer supported. Please update Teknologappen.",
 	"offline_activities_unavailable": "Activities and filters require an internet connection and are currently unavailable.",
 	"offline_action_unavailable": "This action requires an internet connection.",
 	"offline_ticket_actions": "The ticket and QR code work offline. Transfer, receipt, and activity details require internet.",

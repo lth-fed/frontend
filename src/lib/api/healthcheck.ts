@@ -1,5 +1,20 @@
-import { api } from './clients';
+import { API_ORIGIN, publicFetch } from './clients';
 import { DEMO_MODE } from './call';
+
+/**
+ * Status of a plain-text healthcheck, or `null` when the request never
+ * reached the server. Goes through `publicFetch` so it works before
+ * login and without a valid session; the body is ignored (only the
+ * status matters).
+ */
+async function probe(path: string): Promise<number | null> {
+	try {
+		const response = await publicFetch(new Request(`${API_ORIGIN}${path}`));
+		return response.status;
+	} catch {
+		return null;
+	}
+}
 
 /**
  * Coarse signal for offline / degraded backends. The endpoint returns
@@ -9,10 +24,17 @@ import { DEMO_MODE } from './call';
  */
 export async function healthcheck(): Promise<'ok' | 'down'> {
 	if (DEMO_MODE) return 'ok';
-	try {
-		const { response } = await api.GET('/healthcheck', {});
-		return response.ok ? 'ok' : 'down';
-	} catch {
-		return 'down';
-	}
+	return (await probe('/v0/healthcheck')) === 200 ? 'ok' : 'down';
+}
+
+/**
+ * True when the backend serves the next major API version (v1 answers
+ * its healthcheck). This build still speaks v0, so an active v1 means
+ * the user needs a new app build to keep up with the API. Anything
+ * else — 404 (v1 not rolled out yet), 5xx, offline — is not a version
+ * signal.
+ */
+export async function nextApiIsLive(): Promise<boolean> {
+	if (DEMO_MODE) return false;
+	return (await probe('/v1/healthcheck')) === 200;
 }

@@ -22,6 +22,8 @@
 		restore as restorePurchase
 	} from '$lib/purchase/purchase.svelte';
 	import { monitorNetwork } from '$lib/state/network.svelte';
+	import { appUpdate, checkAppVersion } from '$lib/state/appVersion.svelte';
+	import UpdateBar from '$lib/components/UpdateBar.svelte';
 	import { Capacitor } from '@capacitor/core';
 	import { syncServerClock } from '$lib/api/clients';
 	import { SplashScreen } from '@capacitor/splash-screen';
@@ -78,6 +80,8 @@
 			hideSplashScreen();
 		}
 		window.setTimeout(hideSplashScreen, 4_000);
+		// Public endpoint, so this does not wait for (or need) a session.
+		void checkAppVersion();
 		const stopMonitoringNetwork = monitorNetwork(() => {
 			invalidateCache(
 				'me',
@@ -93,6 +97,7 @@
 			void syncServerClock()
 				.catch((error) => console.warn('Could not refresh server clock', error))
 				.finally(onPurchaseResume);
+			void checkAppVersion();
 			if (!session.accessToken && (!bootstrapped || bootstrapFailed)) void runAuthBootstrap();
 		});
 		const notificationListener = Capacitor.isNativePlatform()
@@ -275,6 +280,13 @@
 			? ''
 			: 'min-h-screen pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]'}">
 		{@render children()}
+	</div>
+{/if}
+
+{#if appUpdate.required && !(session.accessToken && page.route.id?.includes('(shell)'))}
+	<div
+		class="fixed inset-x-0 bottom-[max(env(safe-area-inset-bottom),1.5rem)] z-1000 px-5 md:mx-auto md:max-w-xl">
+		<UpdateBar />
 	</div>
 {/if}
 

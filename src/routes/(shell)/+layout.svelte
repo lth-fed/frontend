@@ -23,6 +23,8 @@
 	import { onMount } from 'svelte';
 	import { isIos26Plus } from '$lib/platform/isIos26Plus';
 	import { network } from '$lib/state/network.svelte';
+	import { appUpdate } from '$lib/state/appVersion.svelte';
+	import UpdateBar from '$lib/components/UpdateBar.svelte';
 
 	let { children } = $props();
 
@@ -140,6 +142,10 @@
 		</p>
 	{/if}
 	{@render children()}
+	{#if appUpdate.required}
+		<!-- Keeps the scrolling content clear of the fixed update bar. -->
+		<div class="h-24" aria-hidden="true"></div>
+	{/if}
 </main>
 
 <PurchasePill />
@@ -148,6 +154,7 @@
 	<div
 		class="shell-bottom-nav pointer-events-none fixed right-5 bottom-[max(env(safe-area-inset-bottom),1.5rem)] left-5 z-1000 md:mx-auto md:max-w-xl">
 		<div class="pointer-events-auto w-full">
+			{#if appUpdate.required}<UpdateBar class="mb-3" />{/if}
 			<NavBar
 				items={bottom.items}
 				selected={bottom.selected}
@@ -158,6 +165,7 @@
 {:else if bottom.kind === 'action'}
 	<div
 		class="fixed inset-x-0 bottom-[max(env(safe-area-inset-bottom),1.5rem)] z-1000 px-6 md:mx-auto md:max-w-xl">
+		{#if appUpdate.required}<UpdateBar class="mb-3" />{/if}
 		<BottomActionButton
 			id={bottom.id}
 			label={bottom.label}
@@ -167,6 +175,11 @@
 			disabled={bottom.disabled}
 			backgroundColor={bottom.backgroundColor}
 			foregroundColor={bottom.foregroundColor} />
+	</div>
+{:else if appUpdate.required}
+	<div
+		class="fixed inset-x-0 bottom-[max(env(safe-area-inset-bottom),1.5rem)] z-1000 px-5 md:mx-auto md:max-w-xl">
+		<UpdateBar />
 	</div>
 {/if}
 

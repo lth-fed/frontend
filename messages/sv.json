@@ -71,6 +71,7 @@
 	"home_no_tickets_title": "Dina biljetter syns här",
 	"home_browse_activities_cta": "Bläddra aktiviteter nedan",
 	"offline_banner": "Du är offline. Sparade biljetter är fortfarande tillgängliga, men funktioner som kräver internet är inte tillgängliga.",
+	"app_update_required": "Den här versionen av Teknologappen stöds inte längre. Vänligen uppdatera Teknologappen.",
 	"offline_activities_unavailable": "Aktiviteter och filter kräver internetanslutning och är inte tillgängliga just nu.",
 	"offline_action_unavailable": "Den här åtgärden kräver internetanslutning.",
 	"offline_ticket_actions": "Biljetten och QR-koden fungerar offline. Överlåtelse, kvitto och aktivitetsdetaljer kräver internet.",
