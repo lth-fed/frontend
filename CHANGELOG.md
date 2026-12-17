@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.3.0](https://github.com/lth-fed/frontend/compare/v1.2.0...v1.3.0) (2026-12-17)
+
+
+### Features
+
+* add song book json ([3c50825](https://github.com/lth-fed/frontend/commit/3c5082515e5e21816b85ba5ef27ff7599ff2a25d))
+* add song book validation script ([85cf10e](https://github.com/lth-fed/frontend/commit/85cf10ea1e81e3a210502625c8f0c9b0fc4137b9))
+* prompt users to update once the backend serves the next API version ([0a031d3](https://github.com/lth-fed/frontend/commit/0a031d3a8c0451c127592aa705f07a4893ce528a))
+* song book implementation ([e413024](https://github.com/lth-fed/frontend/commit/e41302498c1e0730b5a1a82d2fda300034b1e425))
+
+
+### Bug Fixes
+
+* fix string for privacy statement only being available in Swedish ([f98a520](https://github.com/lth-fed/frontend/commit/f98a520faea55d8507acca6286b42058ea8fa667))
+* removed mel: from melody field in e.json ([5a7ec1d](https://github.com/lth-fed/frontend/commit/5a7ec1d17979a55d0c1d21ef19bb554b821dc028))
+* run prettier format ([5c78c28](https://github.com/lth-fed/frontend/commit/5c78c28688c9c7b48cc548b99490ae030a91377d))
+
 ## [1.2.0](https://github.com/lth-fed/frontend/compare/v1.1.0...v1.2.0) (2026-11-29)
 
 
